@@ -99,8 +99,10 @@ function updateClock() {
   });
 
   document.querySelectorAll(".hours-table li").forEach((row) => row.classList.remove("is-today"));
-  const key = weekday === "Sun" ? "sun" : weekday === "Sat" ? "sat" : "week";
-  document.querySelector(`[data-day="${key}"]`)?.classList.add("is-today");
+  if (!holiday) {
+    const key = weekday === "Sun" ? "sun" : weekday === "Sat" ? "sat" : "week";
+    document.querySelector(`[data-day="${key}"]`)?.classList.add("is-today");
+  }
 }
 
 updateClock();

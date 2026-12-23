@@ -1158,6 +1158,18 @@ p {
   padding-right: 1.3rem;
 }
 
+.hours-table li.is-holiday-now {
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.16), transparent);
+  margin: 0 -1.3rem;
+  padding-left: 1.3rem;
+  padding-right: 1.3rem;
+}
+
+.hours-table li.is-holiday-now span,
+.hours-table li.is-holiday-now strong {
+  color: #9b1c16;
+}
+
 .hours-table span {
   font-family: var(--display);
   letter-spacing: 0.08em;
