@@ -25,7 +25,7 @@
       href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/style.css?v=53" />
+    <link rel="stylesheet" href="css/style.css?v=54" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -103,6 +103,9 @@
           <p class="live-chip" data-status>
             <span class="live-dot" aria-hidden="true"></span>
             <span data-status-text>Overujeme otváracie hodiny…</span>
+          </p>
+          <p class="holiday-note" data-holiday>
+            Od 22. 12. 2026 sme zatvorení. Znova otvárame 4. 1. 2027. V tomto období sa nedá objednať termín.
           </p>
         </div>
       </section>
@@ -336,6 +339,9 @@
           <p class="eyebrow">Termín</p>
           <h2>Objednajte sa</h2>
           <p>Vyplňte kontakt a vozidlo, vyberte deň a čas a odošlite. Termín sa hneď rezervuje. Zrušiť ho môžete odkazom v e-maile.</p>
+          <p class="holiday-note" data-holiday>
+            Od 22. 12. 2026 do 3. 1. 2027 sme zatvorení. Termín sa dá vybrať od 4. 1. 2027.
+          </p>
         </div>
 
         <form class="book reveal" novalidate>
@@ -436,6 +442,14 @@
               <small>Šurianska cesta 21.A, 940 01 Nové Zámky</small>
             </div>
             <ul class="hours-table">
+              <li data-holiday>
+                <span>22. 12. 2026 – 3. 1. 2027</span>
+                <strong class="closed">Zatvorené</strong>
+              </li>
+              <li data-holiday>
+                <span>Od 4. 1. 2027</span>
+                <strong>Bežná otváracia doba</strong>
+              </li>
               <li data-day="week">
                 <span>Pondelok – Piatok</span>
                 <strong>08:00 – 17:00</strong>
@@ -544,6 +558,6 @@
       <p>© <span data-year>2026</span> Jóba Tamás. Všetky práva vyhradené.</p>
     </footer>
 
-    <script src="js/main.js?v=54"></script>
+    <script src="js/main.js?v=55"></script>
   </body>
 </html>

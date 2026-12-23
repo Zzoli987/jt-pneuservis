@@ -57,15 +57,36 @@ function openingWindow(weekday) {
   return { start: 8 * 60, end: 17 * 60, label: "17:00", key: "week" };
 }
 
+const holidayStart = "2026-12-22";
+const holidayEnd = "2027-01-03";
+
+function isHoliday(dateKey) {
+  return dateKey >= holidayStart && dateKey <= holidayEnd;
+}
+
+function syncHolidayNotes() {
+  const today = bratislavaYmd();
+  const show = isHoliday(today);
+  document.querySelectorAll("[data-holiday]").forEach((el) => {
+    el.hidden = !show;
+  });
+}
+
 function pad(n) {
   return String(n).padStart(2, "0");
 }
 
 function updateClock() {
   const { weekday, hour, minute, second, minutes } = bratislavaParts();
-  const win = openingWindow(weekday);
+  const holiday = isHoliday(bratislavaYmd());
+  const win = holiday ? null : openingWindow(weekday);
   const open = Boolean(win && minutes >= win.start && minutes < win.end);
-  const text = open ? `Teraz otvorené · do ${win.label}` : "Teraz zatvorené";
+  const text = holiday
+    ? "Zatvorené · otvárame 4. 1. 2027"
+    : open
+      ? `Teraz otvorené · do ${win.label}`
+      : "Teraz zatvorené";
+  syncHolidayNotes();
 
   if (clockEl) clockEl.textContent = `${pad(hour)}:${pad(minute)}:${pad(second)}`;
   if (clockDay) clockDay.textContent = daysSk[weekday] || weekday;
@@ -253,6 +274,7 @@ const washSlotMinutes = {
 };
 
 function slotMinutesForDay(dateKey) {
+  if (isHoliday(dateKey)) return [];
   const win = openingWindow(weekdayFromKey(dateKey));
   if (!win) return [];
   if (bookState.service === "umyvaren") return washSlotMinutes[win.key] || [];
@@ -604,7 +626,9 @@ function renderDays() {
     const [, month, day] = bookState.dateKey.split("-");
     choice.textContent = `Vybraný deň: ${weekday} ${Number(day)}. ${Number(month)}.`;
   } else {
-    choice.textContent = "Kliknite na deň — nedeľa je zatvorená.";
+    choice.textContent = isHoliday(bratislavaYmd())
+      ? "Kliknite na deň — do 3. 1. 2027 sme zatvorení."
+      : "Kliknite na deň — nedeľa je zatvorená.";
   }
 
   bookDaysEl.append(nav, grid, choice);

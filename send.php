@@ -205,8 +205,16 @@ function jt_weekday($dateKey)
   return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][$dow];
 }
 
+function jt_closed($dateKey)
+{
+  return $dateKey >= "2026-12-22" && $dateKey <= "2027-01-03";
+}
+
 function jt_allowed_times($service, $dateKey)
 {
+  if (jt_closed($dateKey)) {
+    return [];
+  }
   $weekday = jt_weekday($dateKey);
   if ($weekday === "Sun") {
     return [];
@@ -279,6 +287,9 @@ function jt_validate($booking)
     return true;
   }
   if ($booking["dateKey"] < date("Y-m-d")) {
+    return true;
+  }
+  if (jt_closed($booking["dateKey"])) {
     return true;
   }
   if (!in_array($booking["time"], jt_allowed_times($booking["service"], $booking["dateKey"]), true)) {

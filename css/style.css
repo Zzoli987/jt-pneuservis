@@ -354,6 +354,27 @@ p {
   animation: live-pulse-red 1.6s ease-out infinite;
 }
 
+.holiday-note {
+  margin: 0.9rem 0 0;
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  background: #fdecea;
+  border: 1px solid #f0b0a8;
+  color: #9b1c16;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.holiday-note[hidden],
+.hours-table li[hidden] {
+  display: none;
+}
+
+.section-head .holiday-note {
+  margin-top: 1rem;
+  text-align: left;
+}
+
 .work-strip {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
